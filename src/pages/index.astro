@@ -7,6 +7,7 @@ const posts = (await getCollection('posts'))
   .slice(0, 3);
 
 const thumbFor = (caseNumber: string) => {
+  if (caseNumber === '004') return '/images/case-004/bedside.png';
   if (caseNumber === '003') return '/ui/case-linux.png';
   if (caseNumber === '002') return '/ui/case-wazuh.png';
   return '/ui/case-windows.png';
