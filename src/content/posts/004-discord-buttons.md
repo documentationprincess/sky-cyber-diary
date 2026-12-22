@@ -2,7 +2,7 @@
 title: "i put a Discord ban button next to my pillow"
 description: "i can see Discord perfectly well from bed. why should i have to sit up to kick somebody?"
 seoTitle: "Building Discord moderation buttons with 8BitDo and Hammerspoon"
-technicalSummary: "I traced two physical button presses in Karabiner-EventViewer and mapped them to Lua shortcuts on macOS. Testing exposed two separate problems: identifying the right user and routing a command to the right channel."
+technicalSummary: "I traced two physical button presses in Karabiner-EventViewer and mapped them to Lua shortcuts on macOS. Hovering over a Discord video tile and pressing a physical button now works for moderation, but reliably restricting the action to my current voice channel is still an open issue."
 labType: "Personal automation project"
 publishedAt: 2026-12-22
 caseNumber: "004"
@@ -53,6 +53,10 @@ sometimes i’d get “No fresh user ID.” Sometimes it took so long i could’
 
 i’d spent all this time figuring out how to point at a person. i’d assumed Discord would also know where i wanted to type.
 
-that’s where i left the prototype. the buttons register. i got the ID copy to work. i still want to see the person’s name and the channel together before i let the script hit Enter for me.
+## it works. mostly.
+
+update: i can now hover over someone’s face in a Discord video call, press the physical button and actually moderate the person i’m pointing at. no manually copying their ID. no getting out of bed. enormous technological achievement.
+
+there is still one problem: scope. it isn’t reliably limited to the voice channel i’m currently in. selecting the person works, but making sure the action belongs to my current VC is still buggy. before i call this finished, i need that check to fail safely whenever the channel can’t be verified.
 
 i did learn something useful about the layout, though. if you’re putting two identical black buttons next to your pillow, put the less permanent one closer to the pillow.
