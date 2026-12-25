@@ -2,7 +2,7 @@
 title: "i put a Discord ban button next to my pillow"
 description: "i can see Discord perfectly well from bed. why should i have to sit up to kick somebody?"
 seoTitle: "Building Discord moderation buttons with 8BitDo and Hammerspoon"
-technicalSummary: "I traced two physical button presses in Karabiner-EventViewer and mapped them to Lua shortcuts on macOS. Hovering over a Discord video tile and pressing a physical button now works for moderation, but reliably restricting the action to my current voice channel is still an open issue."
+technicalSummary: "I traced two physical button presses in Karabiner-EventViewer and mapped them to Lua shortcuts on macOS. Hovering over a Discord video tile and pressing a physical button now works for moderation, and the script now reads the current voice popout title instead of a fixed channel name. I tested it after renaming the VC and it works; the project is ongoing."
 labType: "Personal automation project"
 publishedAt: 2026-12-22
 caseNumber: "004"
@@ -60,3 +60,13 @@ update: i can now hover over someone’s face in a Discord video call, press the
 there is still one problem: scope. it isn’t reliably limited to the voice channel i’m currently in. selecting the person works, but making sure the action belongs to my current VC is still buggy. before i call this finished, i need that check to fail safely whenever the channel can’t be verified.
 
 i did learn something useful about the layout, though. if you’re putting two identical black buttons next to your pillow, put the less permanent one closer to the pillow.
+
+## update: the channel name is no longer hard-coded
+
+the buttons now read the voice popout's current title when an action starts instead of relying on a fixed channel name. the side-chat check passed, and a no-send test verified a tile on the existing VC without typing or sending a moderation command.
+
+I tested it after renaming the VC and it works. the voice popout and matching side chat still need to be present, and the script checks the window again before sending. The project is still ongoing.
+
+I'm thinking about making a dashboard manager.
+
+Nicole, if the buttons get a manager before I do, I'm requesting a raise in snacks.
